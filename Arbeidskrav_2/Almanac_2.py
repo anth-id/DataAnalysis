@@ -112,11 +112,21 @@ try:
 finally:
     db.close()
 
+'''
 
+1. Making an object of SunCalc with the return dataframe from SolarDataDB method retrieve data. 
+2. Uses the SunCalc method avg_monthly_sun on calculations object to create the pivot table with the needed columns. It 
+
+'''
 calculations:SunCalc = SunCalc(retrievedata)
 avg_monthly_sun:pd.DataFrame = calculations.avg_daylength_p_month()
 
+print(avg_monthly_sun)
 
+
+'''
+Plotting avg daytime on each city for every month
+'''
 avg_monthly_sun.plot.line(title="Average daylength per month", xlabel = "Month", ylabel= "Hours of daylight")
 plt.xlabel("Month")
 plt.ylabel("Hours of daylight")
