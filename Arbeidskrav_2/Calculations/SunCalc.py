@@ -1,4 +1,5 @@
 import pandas as pd
+import calendar
 
 
 
@@ -12,10 +13,19 @@ class SunCalc:
     def __init__(self, df: pd.DataFrame ) -> None:
         self.df: pd.DataFrame = df.copy()
         self.df["date"] = pd.to_datetime(self.df["date"])
-        self.df["daylen_hours"] = self.df["day_length_seconds"] /3600
+        self.df["daylen_hours"] = self.df["day_length_seconds"]/3600
         self.df["month"] = self.df["date"].dt.month
 
 
+
+    '''
+    1. Replaces the month numbers created in the __init__ function to readable month names. Ex 1 = January
+    '''
+    @staticmethod
+    def month_conversion(df: pd.DataFrame) -> pd.DataFrame:
+        df = df.copy()
+        df.index = df.index.map(lambda m: calendar.month_name[m])
+        return df
 
 
     '''
@@ -31,7 +41,6 @@ class SunCalc:
             columns="city",
             values="daylen_hours",
             aggfunc="mean"
-        )
-        return df_cleaned.round(1)
-     
-        
+        ).round(1)
+        return self.month_conversion(df_cleaned)
+
