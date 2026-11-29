@@ -1,7 +1,6 @@
 from abc import ABC, abstractmethod
 import json
 import requests
-import keyring
 from typing import Any
 
 
@@ -15,11 +14,37 @@ class BaseApi(ABC):
         pass
         
 #Creating a function to call api and save to a python readable JSON file. Since this is a general function to call the API. We set the return type annotation to Any.
-    def getrequest(self) -> Any:
-        response = requests.get(self.url, self.params,timeout=10)
-        if response.status_code == 200:
-            data:str = response.text
-            return json.loads(data)
-        else:
-            raise SystemError (f"Failed to retrieve data. Status code {response.status_code}")
+    def getrequest(self) -> Any :
+        try:
+                
+                response = requests.get(self.url, self.params, timeout=10)
+                data:str = response.text
+                return json.loads(data)
+
+        except requests.exceptions.ConnectionError:
+            print ("Connection failed. Check your internet or the URL")
+
+        except requests.exceptions.Timeout:
+            print("Request timed out. The server is too slow")
+
+        except requests.exceptions.HTTPError as e:
+            status_code:int = e.response.status_code if e.response is not None else 0 
+
+            if status_code == 401:
+                print("Unathorized. Check your API key")
+
+            elif status_code == 404:
+                print("Not found. Check endpoint URL")
+
+            elif status_code == 429:
+                print("Rate limited. Slow down your requests")
+
+            elif status_code == 500:
+                print("Server error. Try again later")
+            
+            else:
+                print(f"HTTP error {status_code}")
+
+        except requests.exceptions.RequestException as e:
+                raise SystemError (f"Unexpected error: {e}")
 
