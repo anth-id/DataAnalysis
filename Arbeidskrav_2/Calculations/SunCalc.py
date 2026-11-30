@@ -52,13 +52,16 @@ class SunCalc:
 
             longest_hours: float = hours.max()
             shortest_hours: float = hours.min()
-            longest_month = hours.idxmax()
-            shortest_month = hours.idxmin()
+            longest_month:str = str(hours.idxmax())
+            shortest_month:str = str(hours.idxmin())
+            difference:float = longest_hours - shortest_hours
+            
 
-            text_based_insight:str = (f"{city}: the longest days are in month {longest_month}")
+            text_based_insight:str = (
+                f"\n{city}: the longest days are in month {longest_month} with an average day length of {longest_hours} hours \n"
+                f"The shortest days are in month {shortest_month} with an average day length of {shortest_hours} hours \n"
+                f"The difference between the longest and highest average day length is: {difference} hours \n"
+            )
             findings.append(text_based_insight)
-        
-
-
 
         return findings
