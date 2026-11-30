@@ -44,3 +44,21 @@ class SunCalc:
         ).round(1)
         return self.month_conversion(df_cleaned)
 
+    def findings(self) -> list[str]:
+        df: pd.DataFrame = self.avg_daylength_p_month()
+        findings: list[str] = []
+        for city in df.columns:
+            hours:pd.Series = df[city]
+
+            longest_hours: float = hours.max()
+            shortest_hours: float = hours.min()
+            longest_month = hours.idxmax()
+            shortest_month = hours.idxmin()
+
+            text_based_insight:str = (f"{city}: the longest days are in month {longest_month}")
+            findings.append(text_based_insight)
+        
+
+
+
+        return findings
