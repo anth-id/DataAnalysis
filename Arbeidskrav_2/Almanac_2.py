@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from postgreSQL.SolarDataDB import SolarDataDb
 import os 
 from dotenv import load_dotenv
+import re
 
 
 #Saving api-key to openweathermap as apikey, raises systemexit if it cant retrieve the api key
@@ -26,11 +27,26 @@ END_DATE:str = "2026-12-31"
 '''
 1. Saving user input as city. (City is used as q parameter in geo_params dict)
 2. Using list comprehension to first split userinput into separate strings and then strip blankspaces. Saving each city into cities list.
-3. Creating a dataframe list used to save each city df into one.
+3. Input validate. Firsly check that user has entered anything. Later check that the input doesnt contain a number. 
 '''
-location_input:str = input('Enter your city/cities, separated with commas.\n')
-cities:list = [l.strip() for l in location_input.split(",")]
-dfs:list[pd.DataFrame] = []
+
+def city_input() -> list[str]:
+    while True:
+        location_input:str = input('Enter your city/cities, separated with commas.\n')
+        cities:list[str] = [loc.strip() for loc in location_input.split(",") if loc.strip()]
+        if not cities:
+            print("You didnt enter a city")
+            continue
+
+        with_numbers:list[str] = [c for c in cities if re.search(r"\d", c)]
+        if with_numbers:
+            print(f"City name cannot contain numbers: {with_numbers}")
+            continue
+
+        return cities
+cities: list[str] = city_input()
+
+
 
 '''
 1. Creating user, dbname and host variables to be able to configure .env file for the specific users database.
