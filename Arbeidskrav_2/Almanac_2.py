@@ -138,6 +138,8 @@ calculations:SunCalc = SunCalc(retrievedata)
 avg_monthly_sun:pd.DataFrame = calculations.avg_daylength_p_month()
 
 print(avg_monthly_sun)
+for text in calculations.findings():
+    print(text)
 
 
 '''
