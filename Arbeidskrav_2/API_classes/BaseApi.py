@@ -17,9 +17,7 @@ class BaseApi(ABC):
     def getrequest(self) -> Any :
         try:
                 
-                response = requests.get(self.url, self.params, timeout=10)
-                data:str = response.text
-                return json.loads(data)
+            response = requests.get(self.url, self.params, timeout=10)
 
         except requests.exceptions.ConnectionError:
             print ("Connection failed. Check your internet or the URL")
@@ -43,8 +41,11 @@ class BaseApi(ABC):
                 print("Server error. Try again later")
             
             else:
-                print(f"HTTP error {status_code}")
+                print(f"HTTP error {status_code} from {self.url}")
 
-        except requests.exceptions.RequestException as e:
-                raise SystemError (f"Unexpected error: {e}")
+        try:
+            return response.json()
+
+        except ValueError:
+                raise ConnectionError (f"The api didnt return JSON from: {self.url}")
 
