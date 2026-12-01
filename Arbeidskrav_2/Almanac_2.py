@@ -81,6 +81,7 @@ db:SolarDataDb = SolarDataDb(f"host={host} dbname={dbname} user={cred.username} 
 4. Catch error if there is no records in gdata list. Then continues with the other cities.
 
 '''
+actual_locations:list[str] = []
 try:
     for city in cities:
         
@@ -94,6 +95,17 @@ try:
         if not gdata:
             print(f"{city} was not found.")
             continue
+
+        '''
+        1. Fixes issue where we selected used city name from keyboard input instead of select the city that GeoData retrieved. 
+        '''
+        api_returned_location: GeoData = gdata[0]
+        print(f"You searched for [{city}] and the API found following:\n City: {api_returned_location.city}\n Latitude: {api_returned_location.lat}\n Longitude: {api_returned_location.lon}")
+        
+        
+        
+
+
         
         '''
         1. Creating a SolarDataApi object as solarApi with sunset sunrise api url and solar_params. Using parameters from geodata.
@@ -112,18 +124,19 @@ try:
                 }
             solarApi:SolarDataApi = SolarDataApi(SUNSET_SUNRISE_URL,solar_params)
             sdata:list[SolarData] = solarApi.getresults()
-            print(f"Trying to retrieve information for {city}.")
+            print(f"Trying to retrieve information for {api_returned_location.city}.....")
 
             city_id:int = db.getcity(gdata[0])
             for day in sdata:
                 db.insert(city_id,day)
-            print(f"Solar information was inserted into the database for: {city}\n")
+            actual_locations.append(api_returned_location.city)
+            print(f"Solar information was inserted into the database for: {api_returned_location.city}\n")
             
 
         except Exception as e :
             raise SystemExit(f"An error has occured for {city} ({e})")
         
-        retrievedata:pd.DataFrame = db.retrieve(cities)
+    retrievedata:pd.DataFrame = db.retrieve(actual_locations)
   
 finally:
     db.close()
