@@ -18,24 +18,23 @@ class SunCalc:
 
 
 
-    '''
-    1. Replaces the month numbers created in the __init__ function to readable month names. Ex 1 = January
-    '''
     @staticmethod
     def month_conversion(df: pd.DataFrame) -> pd.DataFrame:
+        '''
+        1. Replaces the month numbers created in the __init__ function to readable month names. Ex 1 = January
+        '''
         df = df.copy()
         df.index = df.index.map(lambda m: calendar.month_name[m])
         return df
 
 
-    '''
-    1. This method makes a new DataFrame from the class innit method. It makes a pivot table on self.df and saves as df cleaned.
-    2. Every city get its column, each month a row. Then we use aggfunc to get the mean on all day length hours. 
-    3. Return the table with one decimal on our day length hours. 
-    
-    '''
-
     def avg_daylength_p_month(self) -> pd.DataFrame:
+        '''
+        1. This method makes a new DataFrame from the class innit method. It makes a pivot table on self.df and saves as df cleaned.
+        2. Every city get its column, each month a row. Then we use aggfunc to get the mean on all day length hours. 
+        3. Return the table with one decimal on our day length hours. 
+        '''
+
         df_cleaned:pd.DataFrame = self.df.pivot_table(
             index="month",
             columns="city",
@@ -58,7 +57,7 @@ class SunCalc:
             
 
             text_based_insight:str = (
-                f"\n{city}: the longest days are in month {longest_month} with an average day length of {longest_hours} hours \n"
+                f"{city}: the longest days are in month {longest_month} with an average day length of {longest_hours} hours \n"
                 f"The shortest days are in month {shortest_month} with an average day length of {shortest_hours} hours \n"
                 f"The difference between the longest and highest average day length is: {difference} hours \n"
             )

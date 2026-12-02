@@ -5,8 +5,10 @@ class GeoDataApi(BaseApi):
         super().__init__(url, params)
 
 
-    def getresults(self) ->list[GeoData]:
-        
+    def getresults(self) -> list[GeoData]:
+        '''
+        Calls the API and saves every record as a GeoData object.
+        '''
         data:list[GeoData] = []
         records = self.getrequest()
         for rec in records:

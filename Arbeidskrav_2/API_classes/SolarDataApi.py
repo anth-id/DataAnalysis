@@ -8,7 +8,7 @@ class SolarDataApi(BaseApi):
 
     def getresults(self) -> list[SolarData]:
         data:list[SolarData] = []
-        records = self.getrequest()
+        records: dict = self.getrequest()
         for rec in records['days']:
             data.append(SolarData(rec))
         return data

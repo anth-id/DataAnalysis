@@ -1,5 +1,4 @@
 from abc import ABC, abstractmethod
-import json
 import requests
 from typing import Any
 
@@ -18,6 +17,7 @@ class BaseApi(ABC):
         try:
                 
             response = requests.get(self.url, self.params, timeout=10)
+            response.raise_for_status()
 
         except requests.exceptions.ConnectionError:
             print ("Connection failed. Check your internet or the URL")
@@ -29,10 +29,10 @@ class BaseApi(ABC):
             status_code:int = e.response.status_code if e.response is not None else 0 
 
             if status_code == 401:
-                print("Unathorized. Check your API key")
+                print("Unathorized. Check your API key ")
 
             elif status_code == 404:
-                print("Not found. Check endpoint URL")
+                print(f"Not found. Check endpoint URL on {self.url}")
 
             elif status_code == 429:
                 print("Rate limited. Slow down your requests")
