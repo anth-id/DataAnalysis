@@ -10,10 +10,18 @@ class BaseApi(ABC):
 
     @abstractmethod
     def getresults(self) -> list[Any]:
+        '''
+        Abstract method to show that every child class needs this method.
+        '''
         pass
         
-#Creating a function to call api and save to a python readable JSON file. Since this is a general function to call the API. We set the return type annotation to Any.
+
     def getrequest(self) -> Any :
+        '''
+        Creating a function to call api and save to a python readable JSON file. 
+        Since this is a general function to call the API. We set the return type annotation to Any.
+        Error handling for different API responses
+        '''
         try:
                 
             response = requests.get(self.url, self.params, timeout=10)
