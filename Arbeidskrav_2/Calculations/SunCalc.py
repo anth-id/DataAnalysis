@@ -44,6 +44,12 @@ class SunCalc:
         return self.month_conversion(df_cleaned)
 
     def findings(self) -> list[str]:
+        '''
+        1. Using avg_daylength_p_month's cleaned DF.
+        2. Looping through each column (city) and saves findings to variables. 
+        3. Then creating a string to support our analysis in the diagram. 
+        4. Findings are then saved as a summary for each city and later saved to a list. One summary for each city.
+        '''
         df: pd.DataFrame = self.avg_daylength_p_month()
         findings: list[str] = []
         for city in df.columns:
@@ -57,9 +63,9 @@ class SunCalc:
             
 
             text_based_insight:str = (
-                f"{city}: the longest days are in month {longest_month} with an average day length of {longest_hours} hours \n"
-                f"The shortest days are in month {shortest_month} with an average day length of {shortest_hours} hours \n"
-                f"The difference between the longest and highest average day length is: {difference} hours \n"
+                f"{city}: the longest days are in {longest_month} with an average day length of {longest_hours:.2} hours \n"
+                f"The shortest days are in {shortest_month} with an average day length of {shortest_hours:.2} hours \n"
+                f"The difference between the longest and shortest average day length is: {difference:.2} hours \n"
             )
             findings.append(text_based_insight)
 
