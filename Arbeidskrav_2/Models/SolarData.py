@@ -19,6 +19,9 @@ class SolarData:
 
 
     def __init__(self, rec:dict):
+        '''
+        1. Transforms a day from the solar sunset api into a SolarData object.
+        '''
         seconds:int | None = rec['day_length']
         self.date = rec['date']
         self.moon_illumination:float = rec['moon_illumination']
