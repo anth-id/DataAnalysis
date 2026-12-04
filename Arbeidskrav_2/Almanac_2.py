@@ -27,32 +27,7 @@ START_DATE: str = "2026-01-01"
 END_DATE: str = "2026-12-31"
 
 
-'''
-1. Saving user input as city. (City is used as q parameter in geo_params dict)
-2. Using list comprehension to first split userinput into separate strings and then strip blankspaces. Saving each city into cities list.
-3. Input validate. Firsly check that user has entered anything. Later check that the input doesnt contain a number. 
-'''
 
-def city_input() -> list[str]:
-    '''
-    Checks users city input. Strips and splits user input into a cities list. 
-    Also error handles inputs with no city, and never accepts numbers.
-    '''
-
-    while True:
-        location_input: str = input('Enter your city/cities, separated with commas.\n')
-        cleaned: list[str] = [loc.strip() for loc in location_input.split(",") if loc.strip()]
-        if not cleaned:
-            print("You didnt enter a city")
-            continue
-
-        with_numbers: list[str] = [c for c in cleaned if re.search(r"\d", c)]
-        if with_numbers:
-            print(f"City name cannot contain numbers: {with_numbers}")
-            continue
-
-        return cleaned
-cities: list[str] = city_input()
 
 
 '''
@@ -82,15 +57,44 @@ if cred is None:
     raise SystemExit("Failed to retreieve database password.")
 db:SolarDataDb = SolarDataDb(f"host={host} dbname={dbname} user={cred.username} password={cred.password}")
 
+
+'''
+1. Saving user input as city. (City is used as q parameter in geo_params dict)
+2. Using list comprehension to first split userinput into separate strings and then strip blankspaces. Saving each city into cities list.
+3. Input validate. Firsly check that user has entered anything. Later check that the input doesnt contain a number. 
+'''
+
+def city_input() -> list[str]:
+    '''
+    Checks users city input. Strips and splits user input into a cities list. 
+    Also error handles inputs with no city, and never accepts numbers.
+    '''
+
+    while True:
+        location_input: str = input('Enter your city/cities, separated with commas.\n')
+        cleaned: list[str] = [loc.strip() for loc in location_input.split(",") if loc.strip()]
+        if not cleaned:
+            print("You didnt enter a city")
+            continue
+
+        with_numbers: list[str] = [c for c in cleaned if re.search(r"\d", c)]
+        if with_numbers:
+            print(f"City name cannot contain numbers: {with_numbers}")
+            continue
+
+        return cleaned
+cities: list[str] = city_input()
+
 '''
 1. Looping trough each city in cities list and assigns city to q parameter and uses api-key as app-id.
 2. Creating a GeoDataApi object as geoApi with openweathermap api url and geo_params.
 3. Creating a list called gdata which calls GeoDataApi getresults method to retreive and save GeoData from the api call (cityname, longitude and latitude).
 4. Catch error if there is no records in gdata list. Then continues with the other cities.
 5. Creating a SolarDataApi object as solarApi with sunset sunrise api url and solar_params. Using parameters from geodata.
-6.Creating a list called sdata which calls SolarDataApi get results method to retrieve and save SolarData from the api call.
-7.Inserts the city, lon and lat into city table, db.getcity wil then return the city_id from the corresponding id in city table.
-8.Inserts every record from sdata with the corresponding city_id from city table.
+6. Creating a list called sdata which calls SolarDataApi get results method to retrieve and save SolarData from the api call.
+7. Inserts the city, lon and lat into city table, db.getcity wil then return the city_id from the corresponding id in city table.
+8. Inserts every record from sdata with the corresponding city_id from city table.
+
 '''
 
 
@@ -143,7 +147,6 @@ finally:
 '''
 calculations: SunCalc = SunCalc(retrievedata)
 avg_monthly_sun: pd.DataFrame = calculations.avg_daylength_p_month()
-print(avg_monthly_sun)
 
 for text in calculations.findings():
     print(text)
