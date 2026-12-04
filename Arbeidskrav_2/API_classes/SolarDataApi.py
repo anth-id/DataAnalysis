@@ -7,6 +7,7 @@ class SolarDataApi(BaseApi):
 
 
     def getresults(self) -> list[SolarData]:
+        '''Calls the API and saves every record as a GeoData object.'''
         data:list[SolarData] = []
         records: dict = self.getrequest()
         for rec in records['days']:

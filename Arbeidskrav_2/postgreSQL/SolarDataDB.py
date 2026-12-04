@@ -6,6 +6,10 @@ import pandas as pd
 
 class SolarDataDb:
     def __init__(self, dburl:str):
+        '''
+        1. Opens connection to the database with dburl from the ALmanac_2
+        2. If the connections fails. It will throw and error.
+        '''
         try:
             self.conn = psycopg2.connect(dburl)
         except Exception as e:
@@ -13,6 +17,14 @@ class SolarDataDb:
             raise e
 
     def getcity(self, geo:GeoData) -> int:
+        '''
+        1. Tries to insert city name, longitude and latitude into the city table. 
+        2. ON CONFLICT secures that one city that already exists never gets duplicated.
+        3. DO UPDATE SET city name updates the city name which with the duplicate only for us to retrieve the id.
+           If we were to use DO NOTHING, no id would be returned.  
+        4. Fethes the row and saves as city_id. 
+        5. If failed, it does a rollback.
+        '''
         try:
             with self.conn.cursor() as cursor:
                 cursor.execute('''
@@ -27,6 +39,7 @@ class SolarDataDb:
                     raise RuntimeError (f"Couldnt get id for {geo.city}")
                 else:
                     city_id:int = row[0]
+
             self.conn.commit()
             return city_id
                 
@@ -36,6 +49,13 @@ class SolarDataDb:
 
 
     def insert(self, city_id:int, solar:SolarData):
+        '''
+        1. Inserts a new row with solardata columns.
+        2. ON CONFLICT (city_id, date) DO NOTHING secures that no duplicates gets inserted.
+        3. Commits to the database.
+        4. If there is an error, then do a rollback.
+
+        '''
         try:
             with self.conn.cursor() as cursor:
                 cursor.execute('''
@@ -53,7 +73,6 @@ class SolarDataDb:
 
 
     def retrieve(self, cities: list[str] ) -> pd.DataFrame:
-        #Gives aliases to city(c) and solar_day(s)
         '''
         1. Start with writing SQL code. Using aliases. Selects all parameters. Joins city and solar day tables.
         Where city_name = any of input parameters cities. Then sorting on cityname, then date.

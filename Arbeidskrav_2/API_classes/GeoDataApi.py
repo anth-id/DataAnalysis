@@ -9,8 +9,8 @@ class GeoDataApi(BaseApi):
         '''
         Calls the API and saves every record as a GeoData object.
         '''
-        data:list[GeoData] = []
-        records = self.getrequest()
+        data: list[GeoData] = []
+        records: list[dict] = self.getrequest()
         for rec in records:
              data.append(GeoData(rec))
         return data
