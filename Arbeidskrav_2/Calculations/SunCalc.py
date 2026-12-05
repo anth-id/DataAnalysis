@@ -63,9 +63,9 @@ class SunCalc:
             
 
             text_based_insight:str = (
-                f"{city}: the longest days are in {longest_month} with an average day length of {longest_hours:.2} hours \n"
-                f"The shortest days are in {shortest_month} with an average day length of {shortest_hours:.2} hours \n"
-                f"The difference between the longest and shortest average day length is: {difference:.2} hours \n"
+                f"{city}: the longest days are in {longest_month} with an average day length of {longest_hours} hours \n"
+                f"The shortest days are in {shortest_month} with an average day length of {shortest_hours} hours \n"
+                f"The difference between the longest and shortest average day length is: {difference} hours \n"
             )
             findings.append(text_based_insight)
 
