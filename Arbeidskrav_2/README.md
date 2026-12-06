@@ -64,7 +64,7 @@ API Call example:
 2. limit = 1
 3. appid = your API key
 ```
-http://api.openweathermap.org/geo/1.0/direct?q={city name},{state code},{country code}&limit={limit}&appid={API key}
+https://api.openweathermap.org/geo/1.0/direct?q={city name},{state code},{country code}&limit={limit}&appid={API key}
 ```
 API Call response:
 ```json
@@ -88,11 +88,51 @@ API Call example:
 ```
 https://api.sunrise-sunset.org/v2?lat={lat}&lng={lon}&date_start={date_start}&date_end={date_end}
 ```
+
+API Call response:
+```json
+{
+  "tzid": "Europe/Oslo",
+  "lat": 59.9133301,
+  "lng": 10.7389701,
+  "days": [
+    {
+      "date": "2026-01-01",
+      "sunrise": "2026-01-01T09:18:29+01:00",
+      "sunset": "2026-01-01T15:22:57+01:00",
+      "day_length": 21868,
+      "sun_status": "normal",
+      "solar_position": {
+        "sunrise_azimuth": 138.94,
+        "solar_noon_altitude": 7.11
+      },
+      "moon_phase": "Waxing Gibbous",
+      "moon_illumination": 94.2
+    }
+  ]
+}
+```
 ## Virtual Environment setup
+Create a new folder and clone the repository in there. Then enter the folder arbeidskrav_2.
+
+```
+git clone https://github.com/anth-id/DataAnalysis.git
+```
+Create and activate your virtual environment
+```
+python -m venv .venv
+.venv\Scripts\activate
+```
 
 ## Requirements
+```
+pip install -r requirements.txt
+python Almanac_2.py
+```
 
 ## Instructions for running the application
+### Configuration of database
+### Keyring
 
 ## Error handling and limitations
 1. OpenWeatherMap can fetch wrong city. Could be solved with adding country code.
