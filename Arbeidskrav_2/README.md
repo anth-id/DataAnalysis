@@ -15,8 +15,8 @@ Finally this program will help users to compare day lengths when choosing a dest
 ## Project overview
 1. Retrieves the API key and PostgreSQL password from keyring and PostgreSQL configs from .env
 2. Asks the user for inputs of one or multiple cities. With comma (,) as delimiter.
-3. For each city, OpenWeatherMap API returns city name, latitude and longitude as a GeoData object.
-4. Latitude and longitude is sent to Sunrise-Sunset API which returns data for all days during 01-06-2026 to 31-12-2026.
+3. For each city, OpenWeatherMap API returns city, latitude and longitude as a GeoData object.
+4. Latitude and longitude is sent to Sunrise-Sunset API which returns data for all days during 01-01-2026 to 31-12-2026.
 5. The city is then saved into the city table and each day is saved into solar_day table.
 6. All this data is then read into a DataFrame with the SolarDataDB class and retrieve method. 
 7. The SunCalc class will then calculate the average daylength per month and city into a pivot table.
@@ -26,11 +26,11 @@ Finally this program will help users to compare day lengths when choosing a dest
 flowchart TD
     A["User input: city names"] --> B["OpenWeatherMap"]
     B -->|"lat, lon"| C["Sunrise-Sunset API"]
-    C -->|"365 days of sun and moon data"| D[("PostgreSQL: city + solar_day")]
+    C -->|"365 days of sun and moon data"| D[("DB: city + solar_day")]
     D -->|"SQL query"| E["pandas DataFrame"]
     E --> F["Calculations"]
-    F --> G["Summary printout in terminal"]
-    F --> H["Line chart (matplotlib)"]
+    F --> G["Summary printout"]
+    F --> H["Line chart"]
 ```
 
 
@@ -52,13 +52,12 @@ There is no limitation, the documentation only states "reasonable request volume
 
 [Sunset Sunrise API](https://sunrise-sunset.org/api)
 
-## Instructions for API
-
 ## API parameter documentation
 
-## API Response format
 ### OpenWeatherMap Geocoding API
 API Call example:
+
+Returns a list of dicts.
 
 1. q = Oslo
 2. limit = 1
@@ -90,6 +89,8 @@ https://api.sunrise-sunset.org/v2?lat={lat}&lng={lon}&date_start={date_start}&da
 ```
 
 API Call response:
+
+Returns a dict with a list of dicts, where each dict is a day.
 ```json
 {
   "tzid": "Europe/Oslo",
@@ -123,20 +124,75 @@ Create and activate your virtual environment
 python -m venv .venv
 .venv\Scripts\activate
 ```
+When the environment is active. (.venv) is shown at the start of the terminal line.
 
 ## Requirements
+To be able to run the program. After you've activated the Virtual Environment. Install the dependencies and run the program with the following commands. 
+
 ```
 pip install -r requirements.txt
 python Almanac_2.py
 ```
 
 ## Instructions for running the application
+### Installing PostgreSQL and set up the database.
+PostgreSQL
+1. Download the PostgreSQL [here](https://www.postgresql.org/download/).
+2. Choose a password for the postgres user during the installation.
+
+Create a database and tables. 
+1. Go to PgAdmin and create a new database. 
+2. Open the terminal with Alt+shift+Q and open the file explorer with Alt+O. Then open postgreSQL/schema_city_sun.sql from this repository to create the needed tables.
+
+
 ### Configuration of database
+Configure .env
+1. Create a .env file and copy the template called .env-example.
+2. Fill in your values.
+```
+PG_HOST= <your host>
+PG_USER= <your database user>
+PG_DATABASE= <your database name>
+```
+3. Add .env to .gitignore **(IMPORTANT)**
+
+
+
 ### Keyring
+Database
+1. Store you database password with keyring. The username must be the same as in PG_USER in your .env. Default is postgres. 
+```
+keyring set PostgreSQL <your database user>
+```
+2. Paste your password when asked for it.
+
+Store the API key
+
+1. If not already done. Get your API key here. [OpenWeatherMap Geocoding API](https://openweathermap.org/api/geocoding-api) 
+
+```
+keyring set openweathermap api-key
+```
+2. Paste your api-key when asked for it.
 
 ## Error handling and limitations
+### Error handling
+
+
+
+### Limitations
 1. OpenWeatherMap can fetch wrong city. Could be solved with adding country code.
+2. The year is fixed to 2026. The user can only change it on the following variables.
+```
+START_DATE: str = "2026-01-01"
+END_DATE: str = "2026-12-31"
+```
+3. Data is retrieved from the database by city name. So two different places with the same name but different countries will be fetched as one city. 
 
 ## Future improvements
+1. **High** - Ask for country code so OpenWeatherMap avoids wrong city. One could do it with sending the q parameter as city name, country code instead of only city.
+2. **Medium** - Used stored data before calling the sunset - sunrise api. One could check if the city and year already exists in solar_day table before calling Sunrise-Sunset.
+3. **Low** -  Choose the dates in the terminal as an user input.
+4. **High** - Create an ApiError class to make the errors more readable. 
 
 
