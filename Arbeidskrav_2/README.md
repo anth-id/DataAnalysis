@@ -25,7 +25,7 @@ Finally this program will help users to compare day lengths when choosing a dest
 ```mermaid
 flowchart TD
     A["User input: city names"] --> B["OpenWeatherMap"]
-    B -->|"lat, lon"| C["Sunrise-Sunset API"]
+    B -->|"name, lat, lon"| C["Sunrise-Sunset API"]
     C -->|"365 days of sun and moon data"| D[("DB: city + solar_day")]
     D -->|"SQL query"| E["pandas DataFrame"]
     E --> F["Calculations"]
@@ -118,6 +118,7 @@ Create a new folder and clone the repository in there. Then enter the folder arb
 
 ```
 git clone https://github.com/anth-id/DataAnalysis.git
+cd DataAnalysis/Arbeidskrav_2
 ```
 Create and activate your virtual environment
 ```
@@ -131,7 +132,6 @@ To be able to run the program. After you've activated the Virtual Environment. I
 
 ```
 pip install -r requirements.txt
-python Almanac_2.py
 ```
 
 ## Instructions for running the application
@@ -175,8 +175,28 @@ keyring set openweathermap api-key
 ```
 2. Paste your api-key when asked for it.
 
+
+### Run the program
+## Requirements
+
+```
+python Almanac_2.py
+```
+
+
 ## Error handling and limitations
 ### Error handling
+__API errors__
+
+Mostly of the API error handling comes from this article: [ApiErrors Medium](https://medium.com/@PythonWithPurpose/python-api-error-handling-handle-errors-like-a-pro-a0da2899bf71)
+
+The purpose is to create understandable errors for the user. 
+
+__Database errors__
+
+In Almanac 2. The code makes sure that all the needed parameters for the connection f string is not None. If it is none it will throw an error. 
+
+For future improvements one could build on this and give the user an error if one of the parameters is wrong. Today one would get a psycopg2.OperationalError. 
 
 
 
@@ -193,6 +213,8 @@ END_DATE: str = "2026-12-31"
 1. **High** - Ask for country code so OpenWeatherMap avoids wrong city. One could do it with sending the q parameter as city name, country code instead of only city.
 2. **Medium** - Used stored data before calling the sunset - sunrise api. One could check if the city and year already exists in solar_day table before calling Sunrise-Sunset.
 3. **Low** -  Choose the dates in the terminal as an user input.
-4. **High** - Create an ApiError class to make the errors more readable. 
+4. **High** - Create an ApiError class to make the errors more readable.
+5. **Low** - Create table city and solar_day when running the app if they dont exists already. Create a method in SolarCityDB and run it after connection in Almanac 2.
+
 
 
