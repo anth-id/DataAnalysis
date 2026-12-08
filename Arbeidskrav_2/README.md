@@ -114,7 +114,9 @@ Returns a dict with a list of dicts, where each dict is a day.
 }
 ```
 ## Virtual Environment setup
-Create a new folder and clone the repository in there. Then enter the folder arbeidskrav_2.
+It is important that you create a virtual environment so there wont be any conflicts with other packages and we make sure that this application will run on your machine.
+
+Clone the repository. Then enter the folder arbeidskrav_2. With the following commands. 
 
 ```
 git clone https://github.com/anth-id/DataAnalysis.git
@@ -126,6 +128,7 @@ python -m venv .venv
 .venv\Scripts\activate
 ```
 When the environment is active. (.venv) is shown at the start of the terminal line.
+
 
 ## Requirements
 To be able to run the program. After you've activated the Virtual Environment. Install the dependencies and run the program with the following commands. 
