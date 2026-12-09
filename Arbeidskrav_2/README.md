@@ -180,8 +180,6 @@ keyring set openweathermap api-key
 
 
 ### Run the program
-## Requirements
-
 ```
 python Almanac_2.py
 ```
